@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FesnuK — Beranda</title>
+  <link rel="icon" type="image/png" href="logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fesnuk: {
+              bg: '#add8e6',
+              topbar: '#f2f9ff',
+              card: '#ffffff',
+              soft: '#eaf5fc',
+              accent: '#1e90ff',
+              accentHover: '#1377d6',
+              slate: '#536878',
+              slateHover: '#415361',
+              border: '#cde1ec',
+              ink: '#162a36',
+              muted: '#526b7a',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #add8e6;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.34) 1px, transparent 1px),
+        linear-gradient(170deg, #b8dff0 0%, #add8e6 52%, #a2d1e4 100%);
+      background-size: 24px 24px, 100% 100%;
+      background-attachment: fixed;
+    }
+    .card-shadow {
+      box-shadow: 0 2px 10px -2px rgba(22, 42, 54, 0.08), 0 1px 2px rgba(22, 42, 54, 0.04);
+    }
+    .like-pop {
+      animation: likePop 0.28s ease-out;
+    }
+    @keyframes likePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+    input:focus, textarea:focus, select:focus {
+      box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.16);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #c1d8e5;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="text-fesnuk-ink font-sans min-h-screen pb-20 md:pb-8">
+
+  <!-- Topbar -->
+  <header class="fixed top-0 inset-x-0 h-[60px] bg-fesnuk-topbar/95 backdrop-blur-sm border-b border-fesnuk-border shadow-[0_1px_8px_rgba(22,42,54,0.06)] z-30">
+    <div class="max-w-6xl mx-auto h-full px-3 sm:px-5 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" id="brand-btn" class="flex items-center gap-2 shrink-0 group focus:outline-none">
+        <img src="logo-icon.png" alt="Logo FesnuK" class="w-9 h-9 rounded-xl bg-white p-0.5 object-contain shadow-sm ring-1 ring-fesnuk-border group-hover:scale-105 transition-transform">
+        <span class="text-lg font-extrabold tracking-tight text-fesnuk-ink">FesnuK</span>
+      </button>
+
+      <!-- Search -->
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-4 h-4 text-fesnuk-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="search-input" type="text" placeholder="Cari postingan, #topik, atau teman..."
+          class="w-full pl-10 pr-8 py-2 text-sm bg-white border border-fesnuk-border rounded-full focus:outline-none focus:border-fesnuk-accent transition-colors">
+        <button type="button" id="search-clear" title="Bersihkan pencarian"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-fesnuk-soft text-fesnuk-muted hover:text-fesnuk-ink flex items-center justify-center text-xs">
+          ✕
+        </button>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="top-home" title="Beranda"
+          class="w-9 h-9 rounded-full bg-white border border-fesnuk-border flex items-center justify-center text-fesnuk-ink hover:bg-fesnuk-soft hover:border-fesnuk-accent/40 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/>
+          </svg>
+        </button>
+
+        <!-- Notifications -->
+        <div class="relative">
+          <button type="button" id="top-notif" title="Notifikasi"
+            class="w-9 h-9 rounded-full bg-white border border-fesnuk-border flex items-center justify-center text-fesnuk-ink hover:bg-fesnuk-soft hover:border-fesnuk-accent/40 transition-colors relative">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span id="notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-fesnuk-accent text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-fesnuk-topbar"></span>
+          </button>
+          <div id="notif-panel" class="hidden absolute right-0 mt-2 w-80 bg-white border border-fesnuk-border rounded-2xl shadow-[0_12px_32px_rgba(22,42,54,0.16)] overflow-hidden z-40">
+            <div class="px-4 py-3 border-b border-fesnuk-border flex items-center justify-between bg-fesnuk-topbar">
+              <div>
+                <span class="text-sm font-bold block leading-tight">Notifikasi</span>
+                <span id="notif-count" class="text-[11px] text-fesnuk-muted"></span>
+              </div>
+              <button type="button" id="notif-clear" class="text-xs font-semibold text-fesnuk-accent hover:underline">Hapus semua</button>
+            </div>
+            <div id="notif-list" class="max-h-72 overflow-y-auto custom-scroll divide-y divide-fesnuk-border text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Account Menu -->
+        <div class="relative">
+          <button type="button" id="top-profile" title="Akun"
+            class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-white border border-fesnuk-border hover:bg-fesnuk-soft hover:border-fesnuk-accent/40 transition-colors">
+            <span id="top-avatar"></span>
+            <span id="top-name" class="hidden sm:inline text-sm font-semibold max-w-[100px] truncate"></span>
+            <svg class="hidden sm:block w-3.5 h-3.5 text-fesnuk-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="account-menu" class="hidden absolute right-0 mt-2 w-52 bg-white border border-fesnuk-border rounded-2xl shadow-[0_12px_32px_rgba(22,42,54,0.16)] overflow-hidden z-40 text-sm">
+            <button type="button" data-action="go-profile" class="w-full text-left px-4 py-2.5 hover:bg-fesnuk-soft flex items-center gap-2.5 font-medium transition-colors">
+              <svg class="w-4 h-4 text-fesnuk-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              Profil Saya
+            </button>
+            <button type="button" data-action="edit-profile" class="w-full text-left px-4 py-2.5 hover:bg-fesnuk-soft flex items-center gap-2.5 font-medium transition-colors">
+              <svg class="w-4 h-4 text-fesnuk-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Edit Profil
+            </button>
+            <div class="border-t border-fesnuk-border"></div>
+            <button type="button" data-action="logout" class="w-full text-left px-4 py-2.5 text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 font-semibold transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Layout -->
+  <div class="max-w-6xl mx-auto pt-[78px] px-3 sm:px-5 flex gap-5 items-start">
+
+    <!-- Left Sidebar -->
+    <aside class="hidden md:block w-56 shrink-0 sticky top-[78px] space-y-4">
+      <!-- Mini Profile Card -->
+      <div class="bg-fesnuk-topbar border border-fesnuk-border rounded-2xl overflow-hidden card-shadow">
+        <div id="side-cover" class="h-14 w-full"></div>
+        <div class="px-3.5 pb-3.5">
+          <button type="button" data-nav="profile" class="flex items-end gap-2.5 -mt-6 mb-2 text-left w-full group">
+            <span class="rounded-full p-0.5 bg-fesnuk-topbar ring-1 ring-fesnuk-border">
+              <span id="side-avatar"></span>
+            </span>
+          </button>
+          <button type="button" data-nav="profile" class="text-left block w-full hover:opacity-80 transition-opacity">
+            <p id="side-name" class="text-sm font-bold truncate leading-tight"></p>
+            <p id="side-username" class="text-xs text-fesnuk-muted truncate mt-0.5"></p>
+          </button>
+          <div class="mt-3 pt-2.5 border-t border-fesnuk-border grid grid-cols-2 gap-2 text-center">
+            <button type="button" data-nav="profile" class="rounded-lg py-1 hover:bg-white transition-colors">
+              <p id="side-post-count" class="text-sm font-bold leading-tight">0</p>
+              <p class="text-[11px] text-fesnuk-muted">Postingan</p>
+            </button>
+            <button type="button" data-nav="friends" class="rounded-lg py-1 hover:bg-white transition-colors">
+              <p id="side-friend-count" class="text-sm font-bold leading-tight">0</p>
+              <p class="text-[11px] text-fesnuk-muted">Teman</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="bg-fesnuk-topbar border border-fesnuk-border rounded-2xl p-2.5 card-shadow">
+        <nav class="space-y-1 text-sm font-semibold" aria-label="Navigasi utama">
+          <button type="button" data-nav="home" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+            Beranda
+          </button>
+          <button type="button" data-nav="profile" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Profil
+          </button>
+          <button type="button" data-nav="friends" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Teman
+          </button>
+          <button type="button" data-nav="groups" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
+            Grup
+          </button>
+        </nav>
+
+        <div id="side-groups-wrap" class="mt-3 pt-3 border-t border-fesnuk-border">
+          <p class="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-wider text-fesnuk-muted">Grup Pilihan</p>
+          <div id="side-groups-list" class="space-y-0.5"></div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-fesnuk-border">
+          <button type="button" id="side-logout" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-sm font-medium text-fesnuk-muted hover:text-rose-600 hover:bg-rose-50 transition-colors">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Keluar
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 min-w-0 max-w-[600px] mx-auto w-full space-y-4"></main>
+
+    <!-- Right Sidebar -->
+    <aside class="hidden lg:block w-64 shrink-0 sticky top-[78px] space-y-4">
+      <!-- Contacts -->
+      <div class="bg-fesnuk-topbar border border-fesnuk-border rounded-2xl p-3.5 card-shadow">
+        <div class="flex items-center justify-between px-1 mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-fesnuk-muted">Kontak</h2>
+          <span id="contacts-count" class="text-[11px] font-semibold text-fesnuk-muted"></span>
+        </div>
+        <div id="contacts-list" class="space-y-1"></div>
+      </div>
+
+      <!-- Suggestions -->
+      <div id="suggest-card" class="hidden bg-fesnuk-topbar border border-fesnuk-border rounded-2xl p-3.5 card-shadow">
+        <div class="flex items-center justify-between px-1 mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-fesnuk-muted">Kenalan Baru</h2>
+          <button type="button" data-nav="friends" class="text-[11px] font-semibold text-fesnuk-accent hover:underline">Semua</button>
+        </div>
+        <div id="suggest-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Active Groups -->
+      <div class="bg-fesnuk-topbar border border-fesnuk-border rounded-2xl p-3.5 card-shadow">
+        <div class="flex items-center justify-between px-1 mb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-fesnuk-muted">Grup Aktif</h2>
+          <button type="button" data-nav="groups" class="text-[11px] font-semibold text-fesnuk-accent hover:underline">Lihat</button>
+        </div>
+        <div id="right-groups-list" class="space-y-1.5"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 h-16 bg-fesnuk-topbar/95 backdrop-blur-sm border-t border-fesnuk-border grid grid-cols-4 z-30 text-[11px] font-semibold shadow-[0_-2px_10px_rgba(22,42,54,0.06)]">
+    <button type="button" data-nav="home" class="mobile-nav-btn flex flex-col items-center justify-center gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button type="button" data-nav="friends" class="mobile-nav-btn flex flex-col items-center justify-center gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Teman</span>
+    </button>
+    <button type="button" data-nav="groups" class="mobile-nav-btn flex flex-col items-center justify-center gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
+      <span>Grup</span>
+    </button>
+    <button type="button" data-nav="profile" class="mobile-nav-btn flex flex-col items-center justify-center gap-1">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Profil</span>
+    </button>
+  </nav>
+
+  <!-- Edit Profile Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-fesnuk-border rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-fesnuk-topbar border-b border-fesnuk-border flex items-center justify-between">
+        <h2 class="text-base font-bold">Edit Profil</h2>
+        <button type="button" id="modal-close" aria-label="Tutup" class="w-8 h-8 rounded-full hover:bg-fesnuk-soft flex items-center justify-center text-fesnuk-muted hover:text-fesnuk-ink transition-colors">✕</button>
+      </div>
+      <form id="edit-profile-form" class="p-5 space-y-4">
+        <div id="edit-alert" class="hidden px-3.5 py-2.5 rounded-xl text-sm bg-rose-50 border border-rose-200 text-rose-700"></div>
+
+        <!-- Cover color preview -->
+        <div>
+          <p class="text-xs font-semibold text-fesnuk-muted mb-2">Warna sampul profil</p>
+          <div id="edit-cover-preview" class="h-14 rounded-xl mb-2.5 border border-fesnuk-border"></div>
+          <div id="edit-cover-picker" class="flex items-center gap-2"></div>
+        </div>
+
+        <div class="flex items-center gap-3.5 p-3 bg-fesnuk-topbar border border-fesnuk-border rounded-xl">
+          <div id="edit-avatar-preview"></div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-fesnuk-ink mb-2">Foto atau warna avatar</p>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <div id="edit-color-picker" class="flex items-center gap-1.5"></div>
+              <label class="text-xs font-semibold text-fesnuk-accent hover:underline cursor-pointer">
+                Unggah
+                <input id="edit-avatar-file" type="file" accept="image/*" class="hidden">
+              </label>
+              <button type="button" id="edit-avatar-clear" class="hidden text-xs font-medium text-fesnuk-muted hover:text-rose-600">Hapus foto</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ep-name" class="block text-sm font-semibold mb-1">Nama Lengkap</label>
+            <input id="ep-name" type="text" required
+              class="w-full px-3.5 py-2 text-sm bg-fesnuk-topbar/60 border border-fesnuk-border rounded-xl focus:outline-none focus:bg-white focus:border-fesnuk-accent">
+          </div>
+          <div>
+            <label for="ep-username" class="block text-sm font-semibold mb-1">Username</label>
+            <input id="ep-username" type="text" required
+              class="w-full px-3.5 py-2 text-sm bg-fesnuk-topbar/60 border border-fesnuk-border rounded-xl focus:outline-none focus:bg-white focus:border-fesnuk-accent">
+          </div>
+        </div>
+
+        <div>
+          <label for="ep-bio" class="block text-sm font-semibold mb-1">Bio</label>
+          <textarea id="ep-bio" rows="2" placeholder="Tulis bio singkat..."
+            class="w-full px-3.5 py-2 text-sm bg-fesnuk-topbar/60 border border-fesnuk-border rounded-xl focus:outline-none focus:bg-white focus:border-fesnuk-accent resize-none"></textarea>
+        </div>
+
+        <div>
+          <label for="ep-location" class="block text-sm font-semibold mb-1">Kota / Lokasi</label>
+          <input id="ep-location" type="text" placeholder="misal: Bandung"
+            class="w-full px-3.5 py-2 text-sm bg-fesnuk-topbar/60 border border-fesnuk-border rounded-xl focus:outline-none focus:bg-white focus:border-fesnuk-accent">
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-fesnuk-border">
+          <button type="button" id="modal-cancel" class="px-4 py-2 rounded-xl border border-fesnuk-border bg-white text-sm font-semibold hover:bg-fesnuk-soft transition-colors">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-fesnuk-accent hover:bg-fesnuk-accentHover text-white text-sm font-semibold transition-colors shadow-sm">
+            Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/45 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-fesnuk-border rounded-2xl shadow-2xl w-full max-w-sm p-5 space-y-4">
+      <div>
+        <h3 class="text-base font-bold text-fesnuk-ink">Hapus postingan ini?</h3>
+        <p class="mt-1 text-sm text-fesnuk-muted">Postingan yang dihapus tidak bisa dikembalikan lagi.</p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="confirm-cancel" class="px-4 py-2 rounded-xl border border-fesnuk-border bg-white text-sm font-semibold hover:bg-fesnuk-soft transition-colors">
+          Batal
+        </button>
+        <button type="button" id="confirm-ok" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition-colors">
+          Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <button type="button" id="lightbox-close" aria-label="Tutup foto"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors">
+      ✕
+    </button>
+    <img id="lightbox-img" src="" alt="Tampilan penuh" class="max-w-full max-h-[88vh] rounded-xl shadow-2xl object-contain bg-slate-900">
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-fesnuk-ink text-white text-sm font-medium shadow-xl z-50"></div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      FesnuK.seedIfNeeded();
+
+      let currentUser = FesnuK.getSessionUser();
+      if (!currentUser) {
+        window.location.replace('projek2.html');
+        return;
+      }
+
+      const state = {
+        view: 'home', // 'home' | 'profile' | 'friends' | 'groups'
+        profileUserId: currentUser.id,
+        profileTab: 'posts', // 'posts' | 'media'
+        feedFilter: 'latest', // 'latest' | 'friends' | 'popular'
+        friendsTab: 'all', // 'all' | 'mine' | 'discover'
+        activeGroupId: '',
+        search: '',
+        openComments: {},
+        openShare: null,
+        draftText: '',
+        draftImage: '',
+        draftGroupId: '',
+        draftShowUrl: false,
+        editAvatarColor: currentUser.avatarColor,
+        editCoverColor: currentUser.coverColor || FesnuK.COVER_COLORS[0],
+        editAvatarUrl: currentUser.avatarUrl,
+        pendingDeletePostId: null,
+        lastLikedPostId: null,
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function toast(msg) {
+        const t = el('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+      }
+
+      function closePopovers() {
+        el('notif-panel').classList.add('hidden');
+        el('account-menu').classList.add('hidden');
+        if (state.openShare) {
+          state.openShare = null;
+          renderMain();
+        }
+      }
+
+      function openLightbox(src) {
+        if (!src) return;
+        el('lightbox-img').src = src;
+        el('lightbox-modal').classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        el('lightbox-modal').classList.add('hidden');
+        el('lightbox-img').src = '';
+      }
+
+      function openDeleteConfirm(postId) {
+        state.pendingDeletePostId = postId;
+        el('confirm-modal').classList.remove('hidden');
+      }
+
+      function closeDeleteConfirm() {
+        state.pendingDeletePostId = null;
+        el('confirm-modal').classList.add('hidden');
+      }
+
+      function syncHeaderAndSidebars() {
+        currentUser = FesnuK.getUserById(currentUser.id);
+        if (!currentUser) {
+          FesnuK.clearSession();
+          window.location.replace('projek2.html');
+          return;
+        }
+
+        const allPosts = FesnuK.getPosts();
+        const myPostsCount = allPosts.filter((p) => p.authorId === currentUser.id).length;
+        const myFriends = FesnuK.getFriends(currentUser.id);
+        const allGroups = FesnuK.getGroups();
+
+        el('top-avatar').innerHTML = FesnuK.avatarHTML(currentUser, 28);
+        el('top-name').textContent = currentUser.name.split(' ')[0];
+        el('side-cover').style.background = currentUser.coverColor || FesnuK.COVER_COLORS[0];
+        el('side-avatar').innerHTML = FesnuK.avatarHTML(currentUser, 46);
+        el('side-name').textContent = currentUser.name;
+        el('side-username').textContent = '@' + currentUser.username;
+        el('side-post-count').textContent = myPostsCount;
+        el('side-friend-count').textContent = myFriends.length;
+
+        el('search-clear').classList.toggle('hidden', !state.search);
+
+        // Nav active styles
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const isActive =
+            btn.dataset.nav === state.view &&
+            (state.view !== 'profile' || state.profileUserId === currentUser.id) &&
+            (state.view !== 'home' || !state.activeGroupId);
+          btn.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ' +
+            (isActive
+              ? 'bg-fesnuk-accent text-white shadow-sm'
+              : 'text-fesnuk-ink hover:bg-white');
+        });
+
+        document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+          const isActive =
+            btn.dataset.nav === state.view &&
+            (state.view !== 'profile' || state.profileUserId === currentUser.id);
+          btn.className = 'mobile-nav-btn flex flex-col items-center justify-center gap-1 transition-colors ' +
+            (isActive ? 'text-fesnuk-accent' : 'text-fesnuk-muted');
+        });
+
+        // Left sidebar quick groups
+        el('side-groups-list').innerHTML = allGroups.map((g) => {
+          const active = state.view === 'home' && state.activeGroupId === g.id;
+          return (
+            '<button type="button" data-quick-group="' + FesnuK.esc(g.id) + '" ' +
+              'class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-semibold transition-colors ' +
+              (active ? 'bg-white text-fesnuk-accent shadow-xs' : 'text-fesnuk-muted hover:bg-white hover:text-fesnuk-ink') + '">' +
+              '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + FesnuK.esc(g.color || '#1e90ff') + '"></span>' +
+              '<span class="truncate">' + FesnuK.esc(g.name) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+        el('side-groups-list').querySelectorAll('[data-quick-group]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.draftGroupId = btn.dataset.quickGroup;
+            setView('home', { groupId: btn.dataset.quickGroup });
+          });
+        });
+
+        // Notifications
+        const notifs = FesnuK.getNotifications(currentUser.id);
+        const unread = notifs.filter((n) => !n.read).length;
+        const badge = el('notif-badge');
+        badge.textContent = unread > 9 ? '9+' : String(unread);
+        badge.classList.toggle('hidden', unread === 0);
+        el('notif-count').textContent = unread > 0 ? unread + ' belum dibaca' : 'Semua sudah terbaca';
+        el('notif-clear').classList.toggle('hidden', notifs.length === 0);
+        el('notif-list').innerHTML = notifs.length
+          ? notifs.slice(0, 15).map((n) =>
+              '<div class="px-4 py-3 ' + (n.read ? 'bg-white' : 'bg-blue-50/70') + '">' +
+                '<p class="text-fesnuk-ink leading-snug text-[13px]">' + FesnuK.esc(n.text) + '</p>' +
+                '<p class="text-[11px] text-fesnuk-muted mt-1">' + FesnuK.timeAgo(n.createdAt) + '</p>' +
+              '</div>'
+            ).join('')
+          : '<div class="px-4 py-8 text-center text-xs text-fesnuk-muted">Belum ada notifikasi saat ini.</div>';
+
+        // Right Contacts
+        const others = FesnuK.getUsers().filter((u) => u.id !== currentUser.id);
+        const contacts = others.filter((u) => myFriends.includes(u.id));
+        const nonFriends = others.filter((u) => !myFriends.includes(u.id));
+
+        el('contacts-count').textContent = contacts.length ? contacts.length + ' teman' : '';
+        el('contacts-list').innerHTML = contacts.length
+          ? contacts.map((u) =>
+              '<button type="button" data-open-user="' + FesnuK.esc(u.id) + '" class="w-full flex items-center gap-2.5 px-2 py-1.5 rounded-xl hover:bg-white text-left transition-colors">' +
+                '<span class="relative shrink-0">' +
+                  FesnuK.avatarHTML(u, 34) +
+                  '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-fesnuk-topbar"></span>' +
+                '</span>' +
+                '<div class="min-w-0">' +
+                  '<p class="text-sm font-semibold truncate leading-tight">' + FesnuK.esc(u.name) + '</p>' +
+                  '<p class="text-[11px] text-fesnuk-muted truncate">' + FesnuK.esc(u.location || '@' + u.username) + '</p>' +
+                '</div>' +
+              '</button>'
+            ).join('')
+          : '<p class="text-xs text-fesnuk-muted px-1 py-2">Belum ada teman. Tambahkan kenalan di bawah.</p>';
+
+        el('contacts-list').querySelectorAll('[data-open-user]').forEach((btn) => {
+          btn.addEventListener('click', () => openProfile(btn.dataset.openUser));
+        });
+
+        // Suggestions
+        el('suggest-card').classList.toggle('hidden', nonFriends.length === 0);
+        if (nonFriends.length) {
+          el('suggest-list').innerHTML = nonFriends.slice(0, 3).map((u) =>
+            '<div class="flex items-center justify-between gap-2 px-1">' +
+              '<button type="button" data-open-user="' + FesnuK.esc(u.id) + '" class="flex items-center gap-2.5 min-w-0 text-left hover:opacity-85">' +
+                FesnuK.avatarHTML(u, 32) +
+                '<div class="min-w-0">' +
+                  '<p class="text-xs font-bold truncate">' + FesnuK.esc(u.name) + '</p>' +
+                  '<p class="text-[11px] text-fesnuk-muted truncate">@' + FesnuK.esc(u.username) + '</p>' +
+                '</div>' +
+              '</button>' +
+              '<button type="button" data-quick-add="' + FesnuK.esc(u.id) + '" class="px-2.5 py-1 rounded-lg bg-white border border-fesnuk-border hover:bg-fesnuk-accent hover:text-white hover:border-fesnuk-accent text-[11px] font-bold transition-colors shrink-0">+ Tambah</button>' +
+            '</div>'
+          ).join('');
+          el('suggest-list').querySelectorAll('[data-open-user]').forEach((btn) => {
+            btn.addEventListener('click', () => openProfile(btn.dataset.openUser));
+          });
+          el('suggest-list').querySelectorAll('[data-quick-add]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              FesnuK.toggleFriend(currentUser.id, btn.dataset.quickAdd);
+              syncHeaderAndSidebars();
+              renderMain();
+              toast('Ditambahkan ke teman.');
+            });
+          });
+        }
+
+        // Right Active Groups
+        el('right-groups-list').innerHTML = allGroups.map((g) => {
+          const postCount = allPosts.filter((p) => p.groupId === g.id).length;
+          return (
+            '<button type="button" data-right-group="' + FesnuK.esc(g.id) + '" class="w-full flex items-center gap-2.5 px-2 py-2 rounded-xl hover:bg-white text-left transition-colors">' +
+              '<span class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-extrabold shrink-0" style="background:' + FesnuK.esc(g.color || '#1e90ff') + '">' +
+                FesnuK.esc(g.name.slice(0, 1)) +
+              '</span>' +
+              '<div class="min-w-0 flex-1">' +
+                '<p class="text-xs font-bold truncate">' + FesnuK.esc(g.name) + '</p>' +
+                '<p class="text-[11px] text-fesnuk-muted truncate">' + g.members.length + ' anggota · ' + postCount + ' post</p>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+        el('right-groups-list').querySelectorAll('[data-right-group]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.draftGroupId = btn.dataset.rightGroup;
+            setView('home', { groupId: btn.dataset.rightGroup });
+          });
+        });
+      }
+
+      function setView(view, opts) {
+        state.view = view;
+        state.openShare = null;
+        if (opts && opts.profileUserId) {
+          if (state.profileUserId !== opts.profileUserId) state.profileTab = 'posts';
+          state.profileUserId = opts.profileUserId;
+        } else if (view === 'profile') {
+          state.profileUserId = currentUser.id;
+        }
+        if (opts && opts.groupId !== undefined) state.activeGroupId = opts.groupId;
+        else if (view !== 'home') state.activeGroupId = '';
+        syncHeaderAndSidebars();
+        renderMain();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openProfile(userId) {
+        setView('profile', { profileUserId: userId });
+      }
+
+      function getFilteredPosts(onlyAuthorId) {
+        const myFriends = FesnuK.getFriends(currentUser.id);
+        let posts = FesnuK.getPosts();
+        const q = state.search.trim().toLowerCase();
+
+        posts = posts.filter((p) => {
+          if (onlyAuthorId && p.authorId !== onlyAuthorId) return false;
+          if (!onlyAuthorId && state.activeGroupId && p.groupId !== state.activeGroupId) return false;
+          if (!onlyAuthorId && !state.activeGroupId && state.feedFilter === 'friends') {
+            if (p.authorId !== currentUser.id && !myFriends.includes(p.authorId)) return false;
+          }
+          if (!q) return true;
+          const author = FesnuK.getUserById(p.authorId);
+          return (
+            String(p.text || '').toLowerCase().includes(q) ||
+            (author && author.name.toLowerCase().includes(q)) ||
+            (author && author.username.toLowerCase().includes(q))
+          );
+        });
+
+        if (!onlyAuthorId && state.feedFilter === 'popular') {
+          posts = posts.slice().sort((a, b) => {
+            const sa = a.likes.length * 2 + a.comments.length + (a.shares || 0);
+            const sb = b.likes.length * 2 + b.comments.length + (b.shares || 0);
+            return sb - sa || b.createdAt - a.createdAt;
+          });
+        }
+        return posts;
+      }
+
+      function renderPostCard(post) {
+        const author = FesnuK.getUserById(post.authorId) || { name: 'Pengguna', username: 'pengguna', avatarColor: '#4f7086' };
+        const liked = post.likes.includes(currentUser.id);
+        const isOwn = post.authorId === currentUser.id;
+        const commentsOpen = !!state.openComments[post.id];
+        const shareOpen = state.openShare === post.id;
+        const group = post.groupId ? FesnuK.getGroups().find((g) => g.id === post.groupId) : null;
+        const popClass = state.lastLikedPostId === post.id && liked ? ' like-pop' : '';
+
+        const commentsHTML = commentsOpen
+          ? '<div class="border-t border-fesnuk-border bg-fesnuk-topbar/70 px-4 py-3.5 space-y-3">' +
+              (post.comments.length
+                ? post.comments.map((c) => {
+                    const ca = FesnuK.getUserById(c.authorId) || { name: 'Pengguna', username: 'pengguna' };
+                    const canDel = c.authorId === currentUser.id || isOwn;
+                    return (
+                      '<div class="flex items-start gap-2.5">' +
+                        FesnuK.avatarHTML(ca, 30) +
+                        '<div class="flex-1 min-w-0 bg-white border border-fesnuk-border rounded-xl px-3.5 py-2">' +
+                          '<div class="flex items-center justify-between gap-2">' +
+                            '<button type="button" data-open-user="' + FesnuK.esc(ca.id || '') + '" class="text-xs font-bold hover:underline truncate">' + FesnuK.esc(ca.name) + '</button>' +
+                            '<div class="flex items-center gap-2 shrink-0">' +
+                              '<span class="text-[11px] text-fesnuk-muted">' + FesnuK.timeAgo(c.createdAt) + '</span>' +
+                              (canDel ? '<button type="button" data-del-comment="' + FesnuK.esc(post.id) + '|' + FesnuK.esc(c.id) + '" class="text-[11px] font-medium text-fesnuk-muted hover:text-rose-600" title="Hapus komentar">Hapus</button>' : '') +
+                            '</div>' +
+                          '</div>' +
+                          '<p class="text-[13px] text-fesnuk-ink mt-0.5 break-words leading-relaxed">' + FesnuK.esc(c.text) + '</p>' +
+                        '</div>' +
+                      '</div>'
+                    );
+                  }).join('')
+                : '<p class="text-xs text-fesnuk-muted">Belum ada komentar. Mulai obrolan di sini.</p>') +
+              '<form data-comment-form="' + FesnuK.esc(post.id) + '" class="flex items-center gap-2 pt-1">' +
+                FesnuK.avatarHTML(currentUser, 30) +
+                '<input type="text" name="comment" placeholder="Tulis komentar..." required ' +
+                  'class="flex-1 px-3.5 py-2 text-sm bg-white border border-fesnuk-border rounded-full focus:outline-none focus:border-fesnuk-accent">' +
+                '<button type="submit" class="px-4 py-2 rounded-full bg-fesnuk-accent hover:bg-fesnuk-accentHover text-white text-xs font-bold transition-colors">Kirim</button>' +
+              '</form>' +
+            '</div>'
+          : '';
+
+        const shareMenuHTML = shareOpen
+          ? '<div class="absolute right-3 bottom-14 bg-white border border-fesnuk-border rounded-2xl shadow-[0_12px_28px_rgba(22,42,54,0.16)] w-56 overflow-hidden z-20 text-sm">' +
+              '<button type="button" data-share-copy="' + FesnuK.esc(post.id) + '" class="w-full text-left px-4 py-2.5 hover:bg-fesnuk-soft font-medium">Salin teks postingan</button>' +
+              '<button type="button" data-share-link="' + FesnuK.esc(post.id) + '" class="w-full text-left px-4 py-2.5 hover:bg-fesnuk-soft font-medium">Salin tautan</button>' +
+              '<button type="button" data-share-repost="' + FesnuK.esc(post.id) + '" class="w-full text-left px-4 py-2.5 hover:bg-fesnuk-soft border-t border-fesnuk-border font-semibold text-fesnuk-accent">Bagikan ke beranda</button>' +
+            '</div>'
+          : '';
+
+        return (
+          '<article class="relative bg-white border border-fesnuk-border rounded-2xl overflow-hidden card-shadow" id="post-' + FesnuK.esc(post.id) + '">' +
+            '<div class="flex items-start justify-between gap-2 px-4 pt-4 pb-2.5">' +
+              '<button type="button" data-open-user="' + FesnuK.esc(author.id || '') + '" class="flex items-center gap-3 text-left min-w-0 group">' +
+                FesnuK.avatarHTML(author, 42) +
+                '<div class="min-w-0">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<p class="text-sm font-bold text-fesnuk-ink group-hover:underline truncate">' + FesnuK.esc(author.name) + '</p>' +
+                    '<span class="text-xs text-fesnuk-muted truncate">@' + FesnuK.esc(author.username) + '</span>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-2 mt-0.5 text-xs text-fesnuk-muted">' +
+                    '<span>' + FesnuK.timeAgo(post.createdAt) + '</span>' +
+                    (group
+                      ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-fesnuk-soft text-fesnuk-ink">' +
+                          '<span class="w-1.5 h-1.5 rounded-full" style="background:' + FesnuK.esc(group.color || '#1e90ff') + '"></span>' +
+                          FesnuK.esc(group.name) +
+                        '</span>'
+                      : '') +
+                  '</div>' +
+                '</div>' +
+              '</button>' +
+              (isOwn
+                ? '<button type="button" data-del-post="' + FesnuK.esc(post.id) + '" title="Hapus postingan" class="text-xs font-medium text-fesnuk-muted hover:text-rose-600 px-2.5 py-1 rounded-lg hover:bg-rose-50 transition-colors shrink-0">Hapus</button>'
+                : '') +
+            '</div>' +
+
+            (post.text
+              ? '<p class="px-4 pb-3.5 text-[14.5px] leading-relaxed whitespace-pre-wrap break-words text-fesnuk-ink">' + FesnuK.formatPostText(post.text) + '</p>'
+              : '') +
+
+            (post.imageUrl
+              ? '<button type="button" data-zoom-img="' + FesnuK.esc(post.imageUrl) + '" class="block w-full bg-fesnuk-soft border-y border-fesnuk-border overflow-hidden group focus:outline-none">' +
+                  '<img src="' + FesnuK.esc(post.imageUrl) + '" alt="Lampiran postingan" class="w-full max-h-[420px] object-cover group-hover:scale-[1.01] transition-transform duration-300" loading="lazy">' +
+                '</button>'
+              : '') +
+
+            '<div class="px-4 py-2.5 flex items-center justify-between text-xs font-medium text-fesnuk-muted">' +
+              '<span class="inline-flex items-center gap-1.5">' +
+                (post.likes.length > 0
+                  ? '<span class="w-4 h-4 rounded-full bg-fesnuk-accent text-white inline-flex items-center justify-center">' +
+                      '<svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>' +
+                    '</span>'
+                  : '') +
+                post.likes.length + ' suka' +
+              '</span>' +
+              '<span>' + post.comments.length + ' komentar · ' + (post.shares || 0) + ' bagikan</span>' +
+            '</div>' +
+
+            '<div class="px-2.5 py-1.5 border-t border-fesnuk-border grid grid-cols-3 gap-1">' +
+              '<button type="button" data-like="' + FesnuK.esc(post.id) + '" class="flex items-center justify-center gap-1.5 py-2 rounded-xl text-sm font-semibold transition-colors ' +
+                (liked ? 'text-fesnuk-accent bg-blue-50' : 'text-fesnuk-muted hover:bg-fesnuk-soft hover:text-fesnuk-ink') + '">' +
+                '<svg class="w-4 h-4' + popClass + '" viewBox="0 0 24 24" fill="' + (liked ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>' +
+                'Suka' +
+              '</button>' +
+              '<button type="button" data-toggle-comments="' + FesnuK.esc(post.id) + '" class="flex items-center justify-center gap-1.5 py-2 rounded-xl text-sm font-semibold transition-colors ' +
+                (commentsOpen ? 'text-fesnuk-accent bg-blue-50' : 'text-fesnuk-muted hover:bg-fesnuk-soft hover:text-fesnuk-ink') + '">' +
+                '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+                'Komen' +
+              '</button>' +
+              '<button type="button" data-toggle-share="' + FesnuK.esc(post.id) + '" class="flex items-center justify-center gap-1.5 py-2 rounded-xl text-sm font-semibold text-fesnuk-muted hover:bg-fesnuk-soft hover:text-fesnuk-ink transition-colors">' +
+                '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>' +
+                'Bagikan' +
+              '</button>' +
+            '</div>' +
+
+            shareMenuHTML +
+            commentsHTML +
+          '</article>'
+        );
+      }
+
+      function renderComposer() {
+        const groups = FesnuK.getGroups();
+        const selectedGroupId = state.activeGroupId || state.draftGroupId || '';
+
+        return (
+          '<section class="bg-white border border-fesnuk-border rounded-2xl p-4 card-shadow">' +
+            '<form id="composer-form" class="space-y-3">' +
+              '<div class="flex items-start gap-3">' +
+                FesnuK.avatarHTML(currentUser, 42) +
+                '<textarea id="composer-text" rows="2" placeholder="Lagi mikir apa hari ini, ' + FesnuK.esc(currentUser.name.split(' ')[0]) + '?" ' +
+                  'class="flex-1 px-3.5 py-2.5 text-sm bg-fesnuk-topbar border border-fesnuk-border rounded-xl focus:outline-none focus:border-fesnuk-accent focus:bg-white resize-none transition-colors leading-relaxed">' +
+                  FesnuK.esc(state.draftText) +
+                '</textarea>' +
+              '</div>' +
+
+              (state.draftShowUrl
+                ? '<div class="flex items-center gap-2">' +
+                    '<input id="composer-url-input" type="url" placeholder="Tempel URL gambar (https://...)" ' +
+                      'class="flex-1 px-3.5 py-2 text-sm bg-white border border-fesnuk-border rounded-xl focus:outline-none focus:border-fesnuk-accent">' +
+                    '<button type="button" id="composer-url-apply" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-fesnuk-slate text-white hover:bg-fesnuk-slateHover transition-colors">Pasang</button>' +
+                  '</div>'
+                : '') +
+
+              (state.draftImage
+                ? '<div class="relative rounded-xl overflow-hidden border border-fesnuk-border bg-fesnuk-soft">' +
+                    '<img src="' + FesnuK.esc(state.draftImage) + '" alt="Pratinjau lampiran" class="w-full max-h-60 object-cover">' +
+                    '<button type="button" id="composer-remove-img" aria-label="Hapus foto" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-fesnuk-ink/80 text-white text-xs hover:bg-fesnuk-ink transition-colors">✕</button>' +
+                  '</div>'
+                : '') +
+
+              '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-fesnuk-border">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-fesnuk-ink bg-fesnuk-soft/80 hover:bg-fesnuk-soft cursor-pointer transition-colors">' +
+                    '<svg class="w-4 h-4 text-fesnuk-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+                    'Foto' +
+                    '<input id="composer-file" type="file" accept="image/*" class="hidden">' +
+                  '</label>' +
+                  '<button type="button" id="composer-toggle-url" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-fesnuk-muted hover:bg-fesnuk-soft hover:text-fesnuk-ink transition-colors">' +
+                    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' +
+                    'Tautan' +
+                  '</button>' +
+                  '<select id="composer-group" aria-label="Pilih tujuan postingan" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-fesnuk-border text-fesnuk-muted hover:border-fesnuk-accent/50 focus:outline-none focus:border-fesnuk-accent">' +
+                    '<option value="">Beranda Umum</option>' +
+                    groups.map((g) => '<option value="' + FesnuK.esc(g.id) + '"' + (selectedGroupId === g.id ? ' selected' : '') + '>' + FesnuK.esc(g.name) + '</option>').join('') +
+                  '</select>' +
+                '</div>' +
+                '<button type="submit" class="px-5 py-2 rounded-xl bg-fesnuk-accent hover:bg-fesnuk-accentHover active:scale-[0.98] text-white text-sm font-bold transition-all shadow-sm">' +
+                  'Kirim' +
+                '</button>' +
+              '</div>' +
+            '</form>' +
+          '</section>'
+        );
+      }
+
+      function renderEmptyState(title, desc) {
+        return (
+          '<div class="bg-white border border-fesnuk-border rounded-2xl p-10 text-center card-shadow">' +
+            '<div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-fesnuk-soft text-fesnuk-accent flex items-center justify-center">' +
+              '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+            '</div>' +
+            '<p class="text-sm font-bold text-fesnuk-ink">' + FesnuK.esc(title) + '</p>' +
+            '<p class="text-xs text-fesnuk-muted mt-1">' + FesnuK.esc(desc) + '</p>' +
+          '</div>'
+        );
+      }
+
+      function renderHome() {
+        const posts = getFilteredPosts(null);
+        const groups = FesnuK.getGroups();
+        const activeGroup = groups.find((g) => g.id === state.activeGroupId);
+
+        const filterBar = (!activeGroup)
+          ? '<div class="bg-fesnuk-topbar border border-fesnuk-border rounded-2xl p-1.5 flex items-center gap-1 card-shadow">' +
+              [
+                ['latest', 'Terbaru'],
+                ['friends', 'Teman'],
+                ['popular', 'Populer'],
+              ].map(([key, label]) =>
+                '<button type="button" data-feed-filter="' + key + '" class="flex-1 py-1.5 rounded-xl text-xs font-bold transition-all ' +
+                  (state.feedFilter === key ? 'bg-white text-fesnuk-accent shadow-xs' : 'text-fesnuk-muted hover:text-fesnuk-ink') + '">' +
+                  label +
+                '</button>'
+              ).join('') +
+            '</div>'
+          : '';
+
+        const banner = (activeGroup || state.search)
+          ? '<div class="bg-fesnuk-topbar border border-fesnuk-border rounded-2xl px-4 py-3 flex items-center justify-between gap-2 text-sm card-shadow">' +
+              '<span class="truncate">' +
+                (activeGroup ? 'Grup: <strong>' + FesnuK.esc(activeGroup.name) + '</strong>' : '') +
+                (activeGroup && state.search ? ' · ' : '') +
+                (state.search ? 'Pencarian: <strong>' + FesnuK.esc(state.search) + '</strong>' : '') +
+              '</span>' +
+              '<button type="button" id="clear-filter" class="text-xs font-bold text-fesnuk-accent hover:underline shrink-0">Reset</button>' +
+            '</div>'
+          : '';
+
+        const list = posts.length
+          ? posts.map(renderPostCard).join('')
+          : renderEmptyState('Belum ada postingan', state.search ? 'Coba kata kunci pencarian lain.' : 'Jadilah yang pertama membagikan cerita hari ini.');
+
+        return renderComposer() + filterBar + banner + list;
+      }
+
+      function renderProfile() {
+        const user = FesnuK.getUserById(state.profileUserId) || currentUser;
+        const isMe = user.id === currentUser.id;
+        const allUserPosts = getFilteredPosts(user.id);
+        const mediaPosts = allUserPosts.filter((p) => p.imageUrl);
+        const totalLikes = allUserPosts.reduce((sum, p) => sum + p.likes.length, 0);
+        const myFriends = FesnuK.getFriends(currentUser.id);
+        const isFriend = myFriends.includes(user.id);
+        const joined = new Date(user.joinedAt || Date.now()).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+        const userFriendsCount = isMe ? myFriends.length : FesnuK.getFriends(user.id).length;
+
+        const headerCard =
+          '<section class="bg-white border border-fesnuk-border rounded-2xl overflow-hidden card-shadow">' +
+            '<div class="h-28 sm:h-32" style="background:' + FesnuK.esc(user.coverColor || FesnuK.COVER_COLORS[0]) + '"></div>' +
+            '<div class="px-5 pb-5">' +
+              '<div class="flex items-end justify-between gap-3 -mt-11 mb-3">' +
+                '<div class="rounded-full p-1 bg-white shadow-sm">' +
+                  FesnuK.avatarHTML(user, 82) +
+                '</div>' +
+                (isMe
+                  ? '<button type="button" id="btn-edit-profile" class="px-4 py-2 rounded-xl bg-fesnuk-accent hover:bg-fesnuk-accentHover text-white text-sm font-bold transition-colors shadow-sm">Edit Profil</button>'
+                  : '<button type="button" data-toggle-friend="' + FesnuK.esc(user.id) + '" class="px-4 py-2 rounded-xl text-sm font-bold transition-colors ' +
+                      (isFriend ? 'bg-fesnuk-soft border border-fesnuk-border text-fesnuk-ink hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200' : 'bg-fesnuk-accent hover:bg-fesnuk-accentHover text-white shadow-sm') + '">' +
+                      (isFriend ? 'Berteman' : 'Tambah Teman') +
+                    '</button>') +
+              '</div>' +
+              '<h1 class="text-xl font-extrabold text-fesnuk-ink tracking-tight">' + FesnuK.esc(user.name) + '</h1>' +
+              '<p class="text-sm text-fesnuk-muted">@' + FesnuK.esc(user.username) + '</p>' +
+              (user.bio ? '<p class="mt-2.5 text-sm leading-relaxed text-fesnuk-ink">' + FesnuK.esc(user.bio) + '</p>' : '') +
+              '<div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-fesnuk-muted">' +
+                (user.location
+                  ? '<span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' + FesnuK.esc(user.location) + '</span>'
+                  : '') +
+                '<span class="inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Bergabung ' + FesnuK.esc(joined) + '</span>' +
+              '</div>' +
+              '<div class="mt-4 pt-3.5 border-t border-fesnuk-border flex items-center gap-6 text-sm">' +
+                '<span><strong class="font-extrabold">' + allUserPosts.length + '</strong> <span class="text-fesnuk-muted">postingan</span></span>' +
+                '<span><strong class="font-extrabold">' + userFriendsCount + '</strong> <span class="text-fesnuk-muted">teman</span></span>' +
+                '<span><strong class="font-extrabold">' + totalLikes + '</strong> <span class="text-fesnuk-muted">suka</span></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="border-t border-fesnuk-border grid grid-cols-2 text-sm font-bold bg-fesnuk-topbar/60">' +
+              '<button type="button" data-profile-tab="posts" class="py-2.5 transition-colors ' + (state.profileTab === 'posts' ? 'text-fesnuk-accent border-b-2 border-fesnuk-accent bg-white' : 'text-fesnuk-muted hover:text-fesnuk-ink') + '">Postingan</button>' +
+              '<button type="button" data-profile-tab="media" class="py-2.5 transition-colors ' + (state.profileTab === 'media' ? 'text-fesnuk-accent border-b-2 border-fesnuk-accent bg-white' : 'text-fesnuk-muted hover:text-fesnuk-ink') + '">Media (' + mediaPosts.length + ')</button>' +
+            '</div>' +
+          '</section>';
+
+        let bodyHTML = '';
+        if (state.profileTab === 'media') {
+          bodyHTML = mediaPosts.length
+            ? '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">' +
+                mediaPosts.map((p) =>
+                  '<button type="button" data-zoom-img="' + FesnuK.esc(p.imageUrl) + '" class="aspect-square rounded-2xl overflow-hidden bg-fesnuk-soft border border-fesnuk-border card-shadow group">' +
+                    '<img src="' + FesnuK.esc(p.imageUrl) + '" alt="Media" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">' +
+                  '</button>'
+                ).join('') +
+              '</div>'
+            : renderEmptyState('Belum ada media', 'Foto yang dibagikan akan tampil di sini.');
+        } else {
+          bodyHTML = (isMe ? renderComposer() : '') +
+            (allUserPosts.length
+              ? allUserPosts.map(renderPostCard).join('')
+              : renderEmptyState('Belum ada postingan', 'Mulai tulis cerita pertamamu di FesnuK.'));
+        }
+
+        return headerCard + bodyHTML;
+      }
+
+      function renderFriends() {
+        const q = state.search.trim().toLowerCase();
+        const myFriends = FesnuK.getFriends(currentUser.id);
+        const others = FesnuK.getUsers()
+          .filter((u) => u.id !== currentUser.id)
+          .filter((u) => !q || u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q) || String(u.location || '').toLowerCase().includes(q));
+
+        const filtered = others.filter((u) => {
+          const isF = myFriends.includes(u.id);
+          if (state.friendsTab === 'mine') return isF;
+          if (state.friendsTab === 'discover') return !isF;
+          return true;
+        });
+
+        const header =
+          '<section class="bg-fesnuk-topbar border border-fesnuk-border rounded-2xl p-4 card-shadow space-y-3">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div>' +
+                '<h1 class="text-base font-extrabold">Teman</h1>' +
+                '<p class="text-xs text-fesnuk-muted">' + myFriends.length + ' teman terhubung di FesnuK</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-1 bg-fesnuk-soft border border-fesnuk-border rounded-xl p-1">' +
+              [
+                ['all', 'Semua'],
+                ['mine', 'Teman Saya'],
+                ['discover', 'Kenalan Baru'],
+              ].map(([key, label]) =>
+                '<button type="button" data-friends-tab="' + key + '" class="py-1.5 rounded-lg text-xs font-bold transition-all ' +
+                  (state.friendsTab === key ? 'bg-white text-fesnuk-accent shadow-xs' : 'text-fesnuk-muted hover:text-fesnuk-ink') + '">' +
+                  label +
+                '</button>'
+              ).join('') +
+            '</div>' +
+          '</section>';
+
+        const items = filtered.length
+          ? '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+              filtered.map((u) => {
+                const isFriend = myFriends.includes(u.id);
+                return (
+                  '<div class="bg-white border border-fesnuk-border rounded-2xl p-4 card-shadow flex flex-col justify-between gap-3">' +
+                    '<button type="button" data-open-user="' + FesnuK.esc(u.id) + '" class="flex items-start gap-3 text-left min-w-0 group">' +
+                      '<span class="relative shrink-0">' +
+                        FesnuK.avatarHTML(u, 48) +
+                        '<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>' +
+                      '</span>' +
+                      '<div class="min-w-0">' +
+                        '<p class="text-sm font-bold group-hover:underline truncate">' + FesnuK.esc(u.name) + '</p>' +
+                        '<p class="text-xs text-fesnuk-muted truncate">@' + FesnuK.esc(u.username) + (u.location ? ' · ' + FesnuK.esc(u.location) : '') + '</p>' +
+                        (u.bio ? '<p class="text-xs text-fesnuk-muted mt-1 line-clamp-2 leading-relaxed">' + FesnuK.esc(u.bio) + '</p>' : '') +
+                      '</div>' +
+                    '</button>' +
+                    '<button type="button" data-toggle-friend="' + FesnuK.esc(u.id) + '" class="w-full py-2 rounded-xl text-xs font-bold transition-colors ' +
+                      (isFriend ? 'bg-fesnuk-soft border border-fesnuk-border text-fesnuk-ink hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200' : 'bg-fesnuk-accent hover:bg-fesnuk-accentHover text-white') + '">' +
+                      (isFriend ? 'Hapus Pertemanan' : 'Tambah Teman') +
+                    '</button>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>'
+          : renderEmptyState('Pengguna tidak ditemukan', 'Coba ubah tab atau kata kunci pencarian.');
+
+        return header + items;
+      }
+
+      function renderGroups() {
+        const groups = FesnuK.getGroups();
+        const allPosts = FesnuK.getPosts();
+
+        const items = groups.map((g) => {
+          const joined = g.members.includes(currentUser.id);
+          const postCount = allPosts.filter((p) => p.groupId === g.id).length;
+          return (
+            '<div class="bg-white border border-fesnuk-border rounded-2xl p-4 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+              '<div class="flex items-start gap-3.5 min-w-0">' +
+                '<div class="w-12 h-12 rounded-2xl text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-xs" style="background:' + FesnuK.esc(g.color || '#1e90ff') + '">' +
+                  FesnuK.esc(g.name.slice(0, 1)) +
+                '</div>' +
+                '<div class="min-w-0">' +
+                  '<h2 class="text-sm font-extrabold text-fesnuk-ink">' + FesnuK.esc(g.name) + '</h2>' +
+                  '<p class="text-xs text-fesnuk-muted mt-0.5 leading-relaxed">' + FesnuK.esc(g.desc) + '</p>' +
+                  '<p class="text-[11px] font-semibold text-fesnuk-muted mt-1.5">' + g.members.length + ' anggota · ' + postCount + ' postingan</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                '<button type="button" data-open-group="' + FesnuK.esc(g.id) + '" class="px-3.5 py-2 rounded-xl border border-fesnuk-border bg-fesnuk-topbar text-xs font-bold hover:bg-fesnuk-soft transition-colors">Lihat Post</button>' +
+                '<button type="button" data-toggle-group="' + FesnuK.esc(g.id) + '" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ' +
+                  (joined ? 'bg-fesnuk-slate text-white hover:bg-fesnuk-slateHover' : 'bg-fesnuk-accent text-white hover:bg-fesnuk-accentHover') + '">' +
+                  (joined ? 'Bergabung' : 'Gabung') +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<section class="bg-fesnuk-topbar border border-fesnuk-border rounded-2xl p-4 card-shadow">' +
+            '<h1 class="text-base font-extrabold">Grup</h1>' +
+            '<p class="text-xs text-fesnuk-muted mt-0.5">Pilih ruang obrolan yang sesuai dengan minatmu.</p>' +
+          '</section>' +
+          '<div class="space-y-3">' + items + '</div>'
+        );
+      }
+
+      function renderMain() {
+        const container = el('main-content');
+        if (state.view === 'home') container.innerHTML = renderHome();
+        else if (state.view === 'profile') container.innerHTML = renderProfile();
+        else if (state.view === 'friends') container.innerHTML = renderFriends();
+        else if (state.view === 'groups') container.innerHTML = renderGroups();
+        bindMainEvents();
+        state.lastLikedPostId = null;
+      }
+
+      function bindMainEvents() {
+        const root = el('main-content');
+
+        const clearBtn = el('clear-filter');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            state.search = '';
+            state.activeGroupId = '';
+            el('search-input').value = '';
+            syncHeaderAndSidebars();
+            renderMain();
+          });
+        }
+
+        root.querySelectorAll('[data-feed-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.feedFilter = btn.dataset.feedFilter;
+            renderMain();
+          });
+        });
+
+        root.querySelectorAll('[data-profile-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.profileTab = btn.dataset.profileTab;
+            renderMain();
+          });
+        });
+
+        root.querySelectorAll('[data-friends-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.friendsTab = btn.dataset.friendsTab;
+            renderMain();
+          });
+        });
+
+        root.querySelectorAll('[data-zoom-img]').forEach((btn) => {
+          btn.addEventListener('click', () => openLightbox(btn.dataset.zoomImg));
+        });
+
+        const editBtn = el('btn-edit-profile');
+        if (editBtn) editBtn.addEventListener('click', openEditModal);
+
+        // Composer
+        const composerForm = el('composer-form');
+        if (composerForm) {
+          const textInput = el('composer-text');
+          const groupSelect = el('composer-group');
+
+          textInput.addEventListener('input', () => {
+            state.draftText = textInput.value;
+          });
+          textInput.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+              e.preventDefault();
+              composerForm.requestSubmit();
+            }
+          });
+          if (groupSelect) {
+            groupSelect.addEventListener('change', () => {
+              state.draftGroupId = groupSelect.value;
+            });
+          }
+
+          el('composer-file').addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              state.draftImage = await FesnuK.fileToDataURL(file, 760);
+              state.draftShowUrl = false;
+              renderMain();
+            } catch (err) {
+              toast(err.message || 'Gagal memuat foto.');
+            }
+          });
+
+          el('composer-toggle-url').addEventListener('click', () => {
+            state.draftShowUrl = !state.draftShowUrl;
+            renderMain();
+          });
+
+          const applyUrl = el('composer-url-apply');
+          if (applyUrl) {
+            applyUrl.addEventListener('click', () => {
+              const val = el('composer-url-input').value.trim();
+              if (!val) return;
+              state.draftImage = val;
+              state.draftShowUrl = false;
+              renderMain();
+            });
+          }
+
+          const rmImg = el('composer-remove-img');
+          if (rmImg) {
+            rmImg.addEventListener('click', () => {
+              state.draftImage = '';
+              renderMain();
+            });
+          }
+
+          composerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = textInput.value.trim();
+            if (!text && !state.draftImage) {
+              toast('Tulis cerita atau tambahkan foto terlebih dahulu.');
+              textInput.focus();
+              return;
+            }
+            const targetGroup = groupSelect ? groupSelect.value : state.activeGroupId;
+            const posts = FesnuK.getPosts();
+            posts.unshift({
+              id: FesnuK.uid('p'),
+              authorId: currentUser.id,
+              text,
+              imageUrl: state.draftImage,
+              groupId: targetGroup || '',
+              createdAt: Date.now(),
+              likes: [],
+              shares: 0,
+              comments: [],
+            });
+            if (!FesnuK.savePosts(posts)) {
+              toast('Penyimpanan penuh. Gunakan foto berukuran lebih kecil.');
+              return;
+            }
+            state.draftText = '';
+            state.draftImage = '';
+            state.draftShowUrl = false;
+            syncHeaderAndSidebars();
+            renderMain();
+            toast('Postingan berhasil diterbitkan.');
+          });
+        }
+
+        // Open profile
+        root.querySelectorAll('[data-open-user]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.openUser) openProfile(btn.dataset.openUser);
+          });
+        });
+
+        // Like
+        root.querySelectorAll('[data-like]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const postId = btn.dataset.like;
+            const posts = FesnuK.getPosts();
+            const post = posts.find((p) => p.id === postId);
+            if (!post) return;
+            const idx = post.likes.indexOf(currentUser.id);
+            if (idx === -1) {
+              post.likes.push(currentUser.id);
+              state.lastLikedPostId = postId;
+              if (post.authorId !== currentUser.id) {
+                FesnuK.addNotification(post.authorId, currentUser.name + ' menyukai postingan kamu.');
+              }
+            } else {
+              post.likes.splice(idx, 1);
+            }
+            FesnuK.savePosts(posts);
+            renderMain();
+          });
+        });
+
+        // Comments
+        root.querySelectorAll('[data-toggle-comments]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleComments;
+            state.openComments[id] = !state.openComments[id];
+            renderMain();
+          });
+        });
+
+        root.querySelectorAll('[data-comment-form]').forEach((form) => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const postId = form.dataset.commentForm;
+            const input = form.querySelector('input[name="comment"]');
+            const text = input.value.trim();
+            if (!text) return;
+            const posts = FesnuK.getPosts();
+            const post = posts.find((p) => p.id === postId);
+            if (!post) return;
+            post.comments.push({
+              id: FesnuK.uid('c'),
+              authorId: currentUser.id,
+              text,
+              createdAt: Date.now(),
+            });
+            FesnuK.savePosts(posts);
+            if (post.authorId !== currentUser.id) {
+              FesnuK.addNotification(post.authorId, currentUser.name + ' mengomentari postingan kamu.');
+            }
+            state.openComments[postId] = true;
+            renderMain();
+          });
+        });
+
+        root.querySelectorAll('[data-del-comment]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [postId, commentId] = btn.dataset.delComment.split('|');
+            const posts = FesnuK.getPosts();
+            const post = posts.find((p) => p.id === postId);
+            if (!post) return;
+            post.comments = post.comments.filter((c) => c.id !== commentId);
+            FesnuK.savePosts(posts);
+            renderMain();
+            toast('Komentar dihapus.');
+          });
+        });
+
+        // Delete post (with confirmation modal)
+        root.querySelectorAll('[data-del-post]').forEach((btn) => {
+          btn.addEventListener('click', () => openDeleteConfirm(btn.dataset.delPost));
+        });
+
+        // Share popover
+        root.querySelectorAll('[data-toggle-share]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.toggleShare;
+            state.openShare = state.openShare === id ? null : id;
+            renderMain();
+          });
+        });
+
+        function bumpShare(postId) {
+          const posts = FesnuK.getPosts();
+          const post = posts.find((p) => p.id === postId);
+          if (!post) return null;
+          post.shares = (post.shares || 0) + 1;
+          FesnuK.savePosts(posts);
+          return post;
+        }
+
+        root.querySelectorAll('[data-share-copy]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const post = bumpShare(btn.dataset.shareCopy);
+            state.openShare = null;
+            if (post && navigator.clipboard) {
+              navigator.clipboard.writeText(post.text || 'Postingan FesnuK').catch(() => {});
+            }
+            renderMain();
+            toast('Teks postingan disalin.');
+          });
+        });
+
+        root.querySelectorAll('[data-share-link]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.shareLink;
+            bumpShare(id);
+            state.openShare = null;
+            const link = window.location.href.split('#')[0] + '#post-' + id;
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(link).catch(() => {});
+            }
+            renderMain();
+            toast('Tautan disalin.');
+          });
+        });
+
+        root.querySelectorAll('[data-share-repost]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const orig = bumpShare(btn.dataset.shareRepost);
+            if (!orig) return;
+            const origAuthor = FesnuK.getUserById(orig.authorId);
+            const posts = FesnuK.getPosts();
+            posts.unshift({
+              id: FesnuK.uid('p'),
+              authorId: currentUser.id,
+              text: 'Dibagikan dari ' + (origAuthor ? origAuthor.name : 'pengguna') + (orig.text ? ':\n' + orig.text : ''),
+              imageUrl: orig.imageUrl || '',
+              groupId: '',
+              createdAt: Date.now(),
+              likes: [],
+              shares: 0,
+              comments: [],
+            });
+            FesnuK.savePosts(posts);
+            state.openShare = null;
+            setView('home');
+            toast('Postingan dibagikan ke beranda.');
+          });
+        });
+
+        // Friend toggle
+        root.querySelectorAll('[data-toggle-friend]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const added = FesnuK.toggleFriend(currentUser.id, btn.dataset.toggleFriend);
+            syncHeaderAndSidebars();
+            renderMain();
+            toast(added ? 'Ditambahkan ke teman.' : 'Pertemanan dihapus.');
+          });
+        });
+
+        // Groups
+        root.querySelectorAll('[data-toggle-group]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const joined = FesnuK.toggleGroupMember(btn.dataset.toggleGroup, currentUser.id);
+            syncHeaderAndSidebars();
+            renderMain();
+            toast(joined ? 'Berhasil bergabung ke grup.' : 'Keluar dari grup.');
+          });
+        });
+
+        root.querySelectorAll('[data-open-group]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.draftGroupId = btn.dataset.openGroup;
+            setView('home', { groupId: btn.dataset.openGroup });
+          });
+        });
+      }
+
+      // Edit Profile Modal
+      function renderEditAvatar() {
+        const preview = {
+          name: el('ep-name').value.trim() || currentUser.name,
+          avatarColor: state.editAvatarColor,
+          avatarUrl: state.editAvatarUrl,
+        };
+        el('edit-avatar-preview').innerHTML = FesnuK.avatarHTML(preview, 56);
+        el('edit-avatar-clear').classList.toggle('hidden', !state.editAvatarUrl);
+      }
+
+      function renderEditCover() {
+        el('edit-cover-preview').style.background = state.editCoverColor;
+        el('edit-cover-picker').innerHTML = FesnuK.COVER_COLORS.map((grad, idx) => {
+          const active = grad === state.editCoverColor;
+          return '<button type="button" data-cover-idx="' + idx + '" aria-label="Pilih sampul ' + (idx + 1) + '" ' +
+            'class="w-7 h-7 rounded-lg transition-transform ' + (active ? 'ring-2 ring-offset-2 ring-fesnuk-ink scale-105' : 'hover:scale-105') + '" ' +
+            'style="background:' + grad + '"></button>';
+        }).join('');
+        el('edit-cover-picker').querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.editCoverColor = FesnuK.COVER_COLORS[Number(btn.dataset.coverIdx)];
+            renderEditCover();
+          });
+        });
+      }
+
+      function renderEditColors() {
+        el('edit-color-picker').innerHTML = FesnuK.AVATAR_COLORS.slice(0, 6).map((c) => {
+          const active = c === state.editAvatarColor && !state.editAvatarUrl;
+          return '<button type="button" data-color="' + c + '" class="w-5 h-5 rounded-full transition-transform ' +
+            (active ? 'ring-2 ring-offset-2 ring-fesnuk-ink scale-110' : 'hover:scale-110') + '" style="background:' + c + '"></button>';
+        }).join('');
+        el('edit-color-picker').querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.editAvatarColor = btn.dataset.color;
+            state.editAvatarUrl = '';
+            renderEditColors();
+            renderEditAvatar();
+          });
+        });
+      }
+
+      function openEditModal() {
+        currentUser = FesnuK.getUserById(currentUser.id);
+        state.editAvatarColor = currentUser.avatarColor || '#4f7086';
+        state.editCoverColor = currentUser.coverColor || FesnuK.COVER_COLORS[0];
+        state.editAvatarUrl = currentUser.avatarUrl || '';
+        el('ep-name').value = currentUser.name || '';
+        el('ep-username').value = currentUser.username || '';
+        el('ep-bio').value = currentUser.bio || '';
+        el('ep-location').value = currentUser.location || '';
+        el('edit-alert').classList.add('hidden');
+        renderEditCover();
+        renderEditColors();
+        renderEditAvatar();
+        el('edit-modal').classList.remove('hidden');
+        el('account-menu').classList.add('hidden');
+      }
+
+      function closeEditModal() {
+        el('edit-modal').classList.add('hidden');
+      }
+
+      el('modal-close').addEventListener('click', closeEditModal);
+      el('modal-cancel').addEventListener('click', closeEditModal);
+      el('edit-modal').addEventListener('click', (e) => {
+        if (e.target === el('edit-modal')) closeEditModal();
+      });
+
+      el('confirm-cancel').addEventListener('click', closeDeleteConfirm);
+      el('confirm-modal').addEventListener('click', (e) => {
+        if (e.target === el('confirm-modal')) closeDeleteConfirm();
+      });
+      el('confirm-ok').addEventListener('click', () => {
+        if (!state.pendingDeletePostId) return;
+        const posts = FesnuK.getPosts().filter((p) => p.id !== state.pendingDeletePostId);
+        FesnuK.savePosts(posts);
+        closeDeleteConfirm();
+        syncHeaderAndSidebars();
+        renderMain();
+        toast('Postingan dihapus.');
+      });
+
+      el('lightbox-close').addEventListener('click', closeLightbox);
+      el('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target === el('lightbox-modal')) closeLightbox();
+      });
+
+      el('edit-avatar-file').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          state.editAvatarUrl = await FesnuK.fileToDataURL(file, 220);
+          renderEditColors();
+          renderEditAvatar();
+        } catch (err) {
+          el('edit-alert').textContent = err.message || 'Gagal memuat foto.';
+          el('edit-alert').classList.remove('hidden');
+        }
+        e.target.value = '';
+      });
+
+      el('edit-avatar-clear').addEventListener('click', () => {
+        state.editAvatarUrl = '';
+        renderEditColors();
+        renderEditAvatar();
+      });
+
+      el('edit-profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = el('ep-name').value.trim();
+        const username = el('ep-username').value.trim();
+        const alertBox = el('edit-alert');
+
+        if (name.length < 2) {
+          alertBox.textContent = 'Nama minimal 2 karakter.';
+          alertBox.classList.remove('hidden');
+          return;
+        }
+        if (username.length < 3 || /\s/.test(username)) {
+          alertBox.textContent = 'Username minimal 3 karakter dan tanpa spasi.';
+          alertBox.classList.remove('hidden');
+          return;
+        }
+
+        const res = FesnuK.updateUser(currentUser.id, {
+          name,
+          username,
+          bio: el('ep-bio').value.trim(),
+          location: el('ep-location').value.trim(),
+          avatarColor: state.editAvatarColor,
+          coverColor: state.editCoverColor,
+          avatarUrl: state.editAvatarUrl,
+        });
+        if (!res.ok) {
+          alertBox.textContent = res.error;
+          alertBox.classList.remove('hidden');
+          return;
+        }
+        currentUser = res.user;
+        closeEditModal();
+        syncHeaderAndSidebars();
+        renderMain();
+        toast('Profil berhasil diperbarui.');
+      });
+
+      // Global Topbar & Sidebar Events
+      function logout() {
+        FesnuK.clearSession();
+        window.location.href = 'projek2.html';
+      }
+
+      el('brand-btn').addEventListener('click', () => {
+        state.search = '';
+        state.activeGroupId = '';
+        state.draftGroupId = '';
+        el('search-input').value = '';
+        setView('home');
+      });
+      el('top-home').addEventListener('click', () => setView('home', { groupId: '' }));
+      el('side-logout').addEventListener('click', logout);
+
+      el('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        el('search-clear').classList.toggle('hidden', !state.search);
+        if (state.view === 'groups') {
+          state.view = 'home';
+          syncHeaderAndSidebars();
+        }
+        renderMain();
+      });
+
+      el('search-clear').addEventListener('click', () => {
+        state.search = '';
+        el('search-input').value = '';
+        el('search-clear').classList.add('hidden');
+        renderMain();
+        el('search-input').focus();
+      });
+
+      el('top-notif').addEventListener('click', (e) => {
+        e.stopPropagation();
+        el('account-menu').classList.add('hidden');
+        const panel = el('notif-panel');
+        const opening = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        if (opening) {
+          FesnuK.markNotificationsRead(currentUser.id);
+          syncHeaderAndSidebars();
+        }
+      });
+
+      el('notif-clear').addEventListener('click', (e) => {
+        e.stopPropagation();
+        FesnuK.clearNotifications(currentUser.id);
+        syncHeaderAndSidebars();
+        toast('Notifikasi dibersihkan.');
+      });
+
+      el('top-profile').addEventListener('click', (e) => {
+        e.stopPropagation();
+        el('notif-panel').classList.add('hidden');
+        el('account-menu').classList.toggle('hidden');
+      });
+
+      el('account-menu').querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.action;
+          el('account-menu').classList.add('hidden');
+          if (act === 'go-profile') openProfile(currentUser.id);
+          else if (act === 'edit-profile') openEditModal();
+          else if (act === 'logout') logout();
+        });
+      });
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.nav;
+          if (target === 'home') {
+            state.draftGroupId = '';
+            setView('home', { groupId: '' });
+          } else {
+            setView(target);
+          }
+        });
+      });
+
+      document.addEventListener('click', () => closePopovers());
+      el('notif-panel').addEventListener('click', (e) => e.stopPropagation());
+      el('account-menu').addEventListener('click', (e) => e.stopPropagation());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePopovers();
+          closeEditModal();
+          closeDeleteConfirm();
+          closeLightbox();
+        }
+      });
+
+      // Initial render
+      syncHeaderAndSidebars();
+      renderMain();
+    })();
+  </script>
+</body>
+</html>
